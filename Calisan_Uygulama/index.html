@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Köfteci Yusuf Ankara | 19 Şube Stok Sayımı, Talep &amp; Canlı Lojistik Takibi</title>
+  <meta name="description" content="Köfteci Yusuf Ankara 19 şubesi için gerçek zamanlı mağaza stok sayımı, akıllı ürün talep tavsiyesi, saatlik yoğunluk ve trafik tahmini ile canlı frigorifik sevkiyat rota takip sistemi." />
+  <meta name="keywords" content="Köfteci Yusuf, Köfteci Yusuf Ankara, Ankara şube stok takibi, mağaza stok sayımı, talep tahmini, canlı lojistik rotası, frigorifik sevkiyat, şube sipariş yönetimi" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Köfteci Yusuf Ankara Operasyon" />
+  <meta name="theme-color" content="#09090B" />
+  <meta property="og:title" content="Köfteci Yusuf Ankara — 19 Şube Stok &amp; Canlı Lojistik Takip Sistemi" />
+  <meta property="og:description" content="Ankara genelindeki 19 Köfteci Yusuf şubesinde anlık stok sayımı, acil ürün talep önerisi ve canlı sevkiyat rota yönetimi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="Köfteci Yusuf Ankara Operasyon" />
+  <meta property="og:image" content="assets/ky-kamyonet.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Köfteci Yusuf Ankara — Mağaza Stok &amp; Canlı Lojistik Takibi" />
+  <meta name="twitter:description" content="19 Ankara şubesi için anlık stok sayımı, yoğunluk saati &amp; trafik analizi ve canlı frigorifik rota planlaması." />
+  <meta name="twitter:image" content="assets/ky-kamyonet.jpg" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Köfteci Yusuf Ankara Şube Stok ve Lojistik Takip Sistemi",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "tr-TR",
+        "description": "Köfteci Yusuf Ankara 19 şubesi için elle stok sayımı, ürün talep tavsiyesi, saatlik yoğunluk ve trafik bazlı canlı sevkiyat rota takip platformu.",
+        "image": "assets/ky-kamyonet.jpg"
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Köfteci Yusuf Ankara Şubeleri (19 Şube Operasyon Ağı)",
+        "description": "Ankara genelindeki 19 Köfteci Yusuf şubesi için merkezi soğuk zincir lojistik, mağaza stok yönetimi ve hızlı teslimat koordinasyonu.",
+        "image": "assets/ky-personel.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ankara",
+          "addressCountry": "TR"
+        },
+        "areaServed": "Ankara, Türkiye"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Üst Gezinme Çubuğu -->
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <div class="brand-identity">
+          <div class="ky-badge" aria-hidden="true">KY</div>
+          <div class="brand-text">
+            <span class="brand-title">Köfteci Yusuf</span>
+            <span class="brand-subtitle">Ankara Şube &amp; Sevkiyat Yönetimi</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <!-- Şube Seçimi -->
+          <div class="control-group">
+            <label for="branchSelect" class="control-label">Şube</label>
+            <select id="branchSelect" class="control-select" aria-label="Şube Seç"></select>
+            <span id="topBranchRank" class="top-rank-text"></span>
+          </div>
+
+          <!-- Sadece 2 Ekran: Mağaza ve Lojistik + Tahmin Pop-up, Bildirim & Güvenli Sıfırlama -->
+          <div class="topbar-actions">
+            <div class="workspace-switch" role="tablist" aria-label="Çalışma Ekranı">
+              <button
+                type="button"
+                id="tabStoreBtn"
+                class="workspace-btn active"
+                data-view="store"
+                role="tab"
+                aria-selected="true"
+              >
+                Mağaza
+              </button>
+              <button
+                type="button"
+                id="tabLogisticsBtn"
+                class="workspace-btn"
+                data-view="logistics"
+                role="tab"
+                aria-selected="false"
+              >
+                Lojistik
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="forecastPopupBtn"
+              class="forecast-popup-btn"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="forecastModal"
+            >
+              <svg class="forecast-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15l4-4 4 3 5-6"></path>
+              </svg>
+              <span>Tahmini Sipariş &amp; Lojistik</span>
+              <span id="forecastBtnBadge" class="forecast-btn-badge hidden"></span>
+            </button>
+
+            <button
+              type="button"
+              id="notifToggleBtn"
+              class="notif-trigger-btn"
+              aria-label="Bildirim Merkezi"
+              aria-expanded="false"
+              aria-controls="notifDrawerHost"
+            >
+              <svg class="notif-bell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span>Bildirimler</span>
+              <span id="notifBadge" class="notif-badge hidden">0</span>
+            </button>
+
+            <button
+              type="button"
+              id="resetStateBtn"
+              class="reset-state-btn"
+              title="Kayıtlı yerel verileri güvenli sıfırla"
+              aria-label="Verileri Sıfırla"
+            >
+              Sıfırla
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bildirim Çekmecesi Yer Tutucusu -->
+    <aside id="notifDrawerHost" class="notif-drawer-host hidden" aria-label="Bildirim Merkezi"></aside>
+
+    <!-- Tahmini Sipariş & Lojistik Pop-up Penceresi -->
+    <div id="forecastModal" class="forecast-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="forecastModalTitle"></div>
+
+    <!-- Şube Yetkilendirme Kodu Pop-up Penceresi -->
+    <div id="branchAuthModal" class="forecast-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="branchAuthTitle">
+      <div class="auth-modal-panel">
+        <div class="forecast-modal-header">
+          <div>
+            <h2 id="branchAuthTitle" class="forecast-modal-title">Şube Geçiş Doğrulaması</h2>
+            <p id="branchAuthSubtitle" class="forecast-modal-subtitle">Seçilen şubeye geçmek için 4 haneli şube doğrulama kodunu girin.</p>
+          </div>
+          <button type="button" id="branchAuthCloseBtn" class="btn btn-sm" aria-label="Kapat">✕</button>
+        </div>
+        <form id="branchAuthForm" class="auth-modal-body" novalidate>
+          <div class="auth-target-box">
+            <span class="auth-target-label">Hedef Şube</span>
+            <strong id="branchAuthTargetName" class="auth-target-name">—</strong>
+          </div>
+          <div class="auth-field-group">
+            <label for="branchAuthCodeInput" class="control-label">4 Haneli Doğrulama Kodu</label>
+            <input
+              type="password"
+              id="branchAuthCodeInput"
+              class="auth-code-input"
+              inputmode="numeric"
+              maxlength="4"
+              autocomplete="off"
+              placeholder="••••"
+              aria-describedby="branchAuthError"
+              required
+            />
+          </div>
+          <div id="branchAuthError" class="auth-error-msg hidden" role="alert" aria-live="assertive"></div>
+          <div class="auth-modal-actions">
+            <button type="button" id="branchAuthCancelBtn" class="btn">Vazgeç</button>
+            <button type="submit" id="branchAuthSubmitBtn" class="btn btn-orange">Doğrula ve Geç</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Ana İçerik -->
+    <main class="main-content" id="mainContent">
+      <section id="storeView" class="view-section" aria-label="Mağaza Ekranı"></section>
+      <section id="logisticsView" class="view-section hidden" aria-label="Lojistik Ekranı"></section>
+    </main>
+
+    <!-- Sade SEO & Operasyon Özeti Alt Bilgisi -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer-inner">
+        <div class="site-footer-brand">
+          <strong class="site-footer-title">Köfteci Yusuf Ankara Operasyon &amp; Lojistik Ağı</strong>
+          <p class="site-footer-desc">
+            Ankara genelindeki 19 Köfteci Yusuf şubesinde günlük mağaza stok sayımı, saatlik yoğunluk ve trafik tahminine göre ürün talep tavsiyesi ile frigorifik araç canlı rota takibi tek ekranda yönetilir.
+          </p>
+        </div>
+        <div class="site-footer-meta tabular">
+          <span>19 Ankara Şubesi</span>
+          <span aria-hidden="true">·</span>
+          <span>4 Ürün Kategorisi</span>
+          <span aria-hidden="true">·</span>
+          <span>Canlı Soğuk Zincir Sevkiyatı</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Sade Bildirimler -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="security.js"></script>
+  <script src="notifications.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

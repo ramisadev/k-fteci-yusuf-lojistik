@@ -1,0 +1,35 @@
+{
+  "goal": {
+    "title": "Sade Üst Bar, Sağ Pop-up, SEO ve Şube Doğrulama Kilidi",
+    "line": "Tek satır üst bar, 09-22 tahmin pop-up, SEO, şube doğrulama kodu ve E2E test."
+  },
+  "tasks": {
+    "arayuz": "Tek satır üst bar, #forecastModal, #branchAuthModal ve SEO HTML/CSS",
+    "guvenlik": "19 şube doğrulama kodu/kilit kontrolü, robots.txt, sitemap.xml",
+    "bildirim": "Pik riski ve yetkisiz şube geçişi güvenlik bildirimleri",
+    "fonksiyon": "7 gün pik motoru, sağ pop-up, dinamik başlık ve şube kod kilidi",
+    "dogrulayici": "SEO, 1440/768/390px, pop-up ve şube geçiş güvenliği E2E testi",
+    "arsivci": "Masaüstü swarm keşfi klasörünü güncel dosyalarla yenileme",
+    "monitor": "Takılma izleme ve akış sürekliliği"
+  },
+  "threads": [
+    {
+      "id": "t-popup-seo",
+      "title": "Sağ Pop-up, Pik Tahmini ve Google SEO",
+      "goal": "Temiz üst bar, 09-22 pik tahmini pop-up ve SEO optimizasyonu.",
+      "tasks": ["arayuz", "fonksiyon"]
+    },
+    {
+      "id": "t-branch-security",
+      "title": "Şube Geçiş Doğrulama Kodu ve Bildirimler",
+      "goal": "Yetkisiz şube girişini engelleyen kod/kilit sistemi ve güvenlik uyarıları.",
+      "tasks": ["guvenlik", "bildirim"]
+    },
+    {
+      "id": "t-qa-archive",
+      "title": "Tam Doğrulama ve Masaüstü Güncelleme",
+      "goal": "Tüm ekranlarda test ve Masaüstü arşivi güncellemesi.",
+      "tasks": ["dogrulayici", "arsivci", "monitor"]
+    }
+  ]
+}
